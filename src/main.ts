@@ -5,7 +5,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { envs } from './config';
 
 async function bootstrap() {
-  const logger = new Logger('SSMS-BACKEND');
+  const logger = new Logger('BACKEND');
   const app = await NestFactory.create(AppModule);
   app.setGlobalPrefix('api');
   app.enableCors();
@@ -17,14 +17,14 @@ async function bootstrap() {
   );
 
   const config = new DocumentBuilder()
-    .setTitle('SSMS BACKEND API')
-    .setDescription('SSMS Backend API Documentation')
+    .setTitle('BACKEND API')
+    .setDescription('Backend API Documentation')
     .setVersion('3.0')
     .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('docs', app, document);
 
   await app.listen(envs.port);
-  logger.log(`Backend SSMS is running on port ${envs.port}`);
+  logger.log(`Backend is running on port ${envs.port}`);
 }
 bootstrap();
